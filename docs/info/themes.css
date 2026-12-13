@@ -1,0 +1,217 @@
+/* A008 app themes (ADR 0038). TypeScript owns identity; this file owns values. */
+
+:root,
+[data-a008-theme="neutral"] {
+  color-scheme: dark;
+
+  --a008-bg-app: #181818;
+  --a008-bg-sidebar: #202020;
+
+  --a008-surface-1: #202020;
+  --a008-surface-2: #242424;
+  --a008-surface-3: #2a2a2a;
+  --a008-surface-hover: rgba(228, 228, 228, 0.09);
+  --a008-surface-selected: rgba(228, 228, 228, 0.14);
+
+  --a008-border-subtle: rgba(238, 238, 238, 0.1);
+  --a008-border-default: rgba(238, 238, 238, 0.19);
+  --a008-border-active: rgba(228, 228, 228, 0.34);
+
+  --a008-text-primary: #eeeeee;
+  --a008-text-secondary: #d0d0d0;
+  --a008-text-muted: #a0a0a0;
+  --a008-text-disabled: #777777;
+
+  --a008-accent: #e4e4e4;
+  --a008-accent-hover: #f1f1f1;
+  --a008-on-accent: #181818;
+  --a008-accent-soft: rgba(228, 228, 228, 0.09);
+  --a008-focus-ring: #e4e4e4;
+
+  --a008-success: #86a088;
+  --a008-warning: #c8b48a;
+  --a008-danger: #c07f74;
+
+  --a008-glow-accent: 0 0 0 transparent;
+  --a008-shadow-panel: 0 16px 40px rgba(0, 0, 0, 0.38);
+  --a008-overlay: rgba(0, 0, 0, 0.6);
+  --a008-grid: rgba(238, 238, 238, 0.026);
+  /* Themes may override this asset without changing transcript code. */
+  --a008-image-generating-asset: url("/loading.gif");
+
+  --a008-viz-identity: #e8c547;
+  --a008-viz-state: #5b8def;
+  --a008-viz-claim: #6bcb8b;
+  --a008-viz-event: #d08a6a;
+  --a008-viz-artifact: #a78bfa;
+  --a008-viz-provenance: #5ec8d6;
+  --a008-viz-history: #8a8a8a;
+  --a008-viz-utterance: #e8a05a;
+  --a008-viz-canvas-inner: #171815;
+  --a008-viz-canvas-outer: #0e100f;
+  --a008-viz-cluster: #b3c6be;
+  --a008-viz-edge: #b8c9bd;
+  --a008-viz-label: #e4e8e2;
+  --a008-viz-highlight: #fff1b4;
+}
+
+[data-a008-theme="deep-space"] {
+  color-scheme: dark;
+
+  --a008-bg-app: #050a12;
+  --a008-bg-sidebar: #060c15;
+
+  --a008-surface-1: #08111c;
+  --a008-surface-2: #0b1623;
+  --a008-surface-3: #101d2c;
+  --a008-surface-hover: rgba(83, 153, 255, 0.07);
+  --a008-surface-selected: rgba(62, 135, 255, 0.14);
+
+  --a008-border-subtle: rgba(123, 164, 207, 0.12);
+  --a008-border-default: rgba(133, 177, 222, 0.19);
+  --a008-border-active: rgba(78, 163, 255, 0.55);
+
+  --a008-text-primary: #edf5ff;
+  --a008-text-secondary: #a6b7ca;
+  --a008-text-muted: #64788e;
+  --a008-text-disabled: #4a5c70;
+
+  --a008-accent: #4da3ff;
+  --a008-accent-hover: #69b3ff;
+  --a008-on-accent: #ffffff;
+  --a008-accent-soft: rgba(77, 163, 255, 0.13);
+  --a008-focus-ring: rgba(77, 163, 255, 0.45);
+
+  --a008-success: #43d99a;
+  --a008-warning: #ffba55;
+  --a008-danger: #ff7282;
+
+  --a008-glow-accent: 0 0 18px rgba(77, 163, 255, 0.18);
+  --a008-shadow-panel: 0 16px 40px rgba(2, 8, 18, 0.55);
+  --a008-overlay: rgba(2, 8, 18, 0.72);
+  --a008-grid: rgba(133, 177, 222, 0.035);
+
+  --a008-viz-identity: #5ec8d6;
+  --a008-viz-state: #43d99a;
+  --a008-viz-claim: #a78bfa;
+  --a008-viz-event: #ffba55;
+  --a008-viz-artifact: #4da3ff;
+  --a008-viz-provenance: #e879f9;
+  --a008-viz-history: #64788e;
+  --a008-viz-utterance: #69b3ff;
+  --a008-viz-canvas-inner: #08111c;
+  --a008-viz-canvas-outer: #050a12;
+  --a008-viz-cluster: #7ba4cf;
+  --a008-viz-edge: #5a738c;
+  --a008-viz-label: #edf5ff;
+  --a008-viz-highlight: #cfe6ff;
+}
+
+[data-a008-theme="oldscool"] {
+  color-scheme: dark;
+
+  --a008-bg-app: #100f0a;
+  --a008-bg-sidebar: #16140d;
+
+  --a008-surface-1: #1a1810;
+  --a008-surface-2: #211e14;
+  --a008-surface-3: #292519;
+  --a008-surface-hover: rgba(132, 255, 105, 0.09);
+  --a008-surface-selected: rgba(132, 255, 105, 0.16);
+
+  --a008-border-subtle: rgba(222, 176, 102, 0.16);
+  --a008-border-default: rgba(222, 176, 102, 0.31);
+  --a008-border-active: rgba(132, 255, 105, 0.7);
+
+  --a008-text-primary: #f3e4bc;
+  --a008-text-secondary: #cbbd96;
+  --a008-text-muted: #958766;
+  --a008-text-disabled: #625a45;
+
+  --a008-accent: #84ff69;
+  --a008-accent-hover: #abff91;
+  --a008-on-accent: #10200e;
+  --a008-accent-soft: rgba(132, 255, 105, 0.14);
+  --a008-focus-ring: rgba(171, 255, 145, 0.62);
+
+  --a008-success: #84ff69;
+  --a008-warning: #f3b65b;
+  --a008-danger: #ef7964;
+
+  --a008-glow-accent: 0 0 8px rgba(132, 255, 105, 0.78), 0 0 28px rgba(132, 255, 105, 0.3);
+  --a008-shadow-panel: 0 16px 40px rgba(0, 0, 0, 0.62), 0 0 18px rgba(212, 136, 55, 0.08);
+  --a008-overlay: rgba(7, 8, 4, 0.8);
+  --a008-crt-scanline: rgba(6, 17, 7, 0.2);
+  --a008-crt-bloom: rgba(132, 255, 105, 0.5);
+  --a008-grid: rgba(222, 176, 102, 0.045);
+
+  --a008-viz-identity: #f0c66b;
+  --a008-viz-state: #84ff69;
+  --a008-viz-claim: #d5ee72;
+  --a008-viz-event: #e7824c;
+  --a008-viz-artifact: #e5a85d;
+  --a008-viz-provenance: #78d9a8;
+  --a008-viz-history: #958766;
+  --a008-viz-utterance: #f1dd96;
+  --a008-viz-canvas-inner: #17160d;
+  --a008-viz-canvas-outer: #0c0d08;
+  --a008-viz-cluster: #b6c88c;
+  --a008-viz-edge: #839968;
+  --a008-viz-label: #f3e4bc;
+  --a008-viz-highlight: #d8ff8b;
+}
+
+[data-a008-theme="cyberpunk"] {
+  color-scheme: dark;
+
+  --a008-bg-app: #08030f;       /* Ännu mörkare, nästan kolsyrad mörklila */
+  --a008-bg-sidebar: #0b0514;
+
+  --a008-surface-1: #12081d;
+  --a008-surface-2: #1b0d2d;
+  --a008-surface-3: #26133f;
+  --a008-surface-hover: rgba(255, 0, 128, 0.12);
+  --a008-surface-selected: rgba(255, 0, 128, 0.22);
+
+  --a008-border-subtle: rgba(255, 0, 128, 0.18);
+  --a008-border-default: rgba(255, 0, 128, 0.35);
+  --a008-border-active: rgba(0, 240, 255, 0.85);
+
+  --a008-text-primary: #f4f0ff;
+  --a008-text-secondary: #c9bde6;
+  --a008-text-muted: #8e7aa8;
+  --a008-text-disabled: #54436b;
+
+  --a008-accent: #00f0ff;         /* Stark cyan */
+  --a008-accent-hover: #7af8ff;
+  --a008-on-accent: #08030f;
+  --a008-accent-soft: rgba(0, 240, 255, 0.15);
+  --a008-focus-ring: rgba(0, 240, 255, 0.6);
+
+  --a008-success: #00ff66;
+  --a008-warning: #ffb800;
+  --a008-danger: #ff0055;        /* Het magenta/röd */
+
+  /* Kraftigare glow och neon-effekter */
+  --a008-glow-accent: 0 0 16px rgba(0, 240, 255, 0.5), 0 0 32px rgba(255, 0, 128, 0.3);
+  --a008-shadow-panel: 0 16px 48px rgba(4, 1, 8, 0.85), 0 0 24px rgba(255, 0, 128, 0.15);
+  --a008-overlay: rgba(5, 2, 10, 0.85);
+  
+  /* Cyberpunk-rutnät i cyan/magenta istället för svagt grått */
+  --a008-grid: rgba(255, 0, 128, 0.04);
+
+  --a008-viz-identity: #ff007f;
+  --a008-viz-state: #00f0ff;
+  --a008-viz-claim: #00ff66;
+  --a008-viz-event: #ffb800;
+  --a008-viz-artifact: #bd00ff;
+  --a008-viz-provenance: #00ffcc;
+  --a008-viz-history: #8b79a8;
+  --a008-viz-utterance: #ff70a6;
+  --a008-viz-canvas-inner: #1a0e28;
+  --a008-viz-canvas-outer: #0f0717;
+  --a008-viz-cluster: #d4a5ff;
+  --a008-viz-edge: #9461c1;
+  --a008-viz-label: #f0edff;
+  --a008-viz-highlight: #70f5ff;
+}

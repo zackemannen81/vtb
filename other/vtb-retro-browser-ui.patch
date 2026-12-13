@@ -1,0 +1,220 @@
+diff --git a/chrome/browser/ui/color/chrome_color_mixers.cc b/chrome/browser/ui/color/chrome_color_mixers.cc
+--- a/chrome/browser/ui/color/chrome_color_mixers.cc
++++ b/chrome/browser/ui/color/chrome_color_mixers.cc
+@@ -8,6 +8,11 @@
+ #include <string_view>
+ 
+ #include "base/functional/bind.h"
+ #include "base/no_destructor.h"
++#include "build/build_config.h"
++#include "chrome/browser/ui/color/chrome_color_id.h"
+ #include "chrome/browser/ui/color/chrome_color_mixer.h"
+ #include "chrome/browser/ui/color/chrome_color_provider_utils.h"
+ #include "chrome/browser/ui/color/material_chrome_color_mixer.h"
+@@ -23,6 +28,9 @@
+ #include "chrome/browser/ui/color/product_specifications_color_mixer.h"
+ #include "chrome/browser/ui/color/tab_strip_color_mixer.h"
+ #include "ui/base/ui_base_features.h"
++#include "third_party/skia/include/core/SkColor.h"
++#include "ui/color/color_id.h"
++#include "ui/color/color_mixer.h"
+ #include "ui/color/color_provider_utils.h"
+@@ -41,6 +49,107 @@ bool ChromeColorProviderUtilsCallbacks::ColorIdToCSSColorId(
+   return false;
+ }
+ 
++#if BUILDFLAG(IS_WIN)
++void AddVtbRetroColorMixer(ui::ColorProvider* provider,
++                           const ui::ColorProviderKey& key) {
++  // Keep native high-contrast/forced-color behavior, light mode, and user
++  // themes authoritative. This is the approved default Windows dark palette.
++  if (key.color_mode != ui::ColorProviderKey::ColorMode::kDark ||
++      key.contrast_mode != ui::ColorProviderKey::ContrastMode::kNormal ||
++      key.forced_colors != ui::ColorProviderKey::ForcedColors::kNone ||
++      key.custom_theme) {
++    return;
++  }
++
++  const SkColor kApp = SkColorSetRGB(0x10, 0x0F, 0x0A);
++  const SkColor kSidebar = SkColorSetRGB(0x16, 0x14, 0x0D);
++  const SkColor kSurface1 = SkColorSetRGB(0x1A, 0x18, 0x10);
++  const SkColor kSurface2 = SkColorSetRGB(0x21, 0x1E, 0x14);
++  const SkColor kSurface3 = SkColorSetRGB(0x29, 0x25, 0x19);
++  const SkColor kText = SkColorSetRGB(0xF3, 0xE4, 0xBC);
++  const SkColor kTextSecondary = SkColorSetRGB(0xCB, 0xBD, 0x96);
++  const SkColor kTextMuted = SkColorSetRGB(0x95, 0x87, 0x66);
++  const SkColor kTextDisabled = SkColorSetRGB(0x62, 0x5A, 0x45);
++  const SkColor kAccent = SkColorSetRGB(0x84, 0xFF, 0x69);
++  const SkColor kAccentHover = SkColorSetRGB(0xAB, 0xFF, 0x91);
++  const SkColor kOnAccent = SkColorSetRGB(0x10, 0x20, 0x0E);
++  const SkColor kWarning = SkColorSetRGB(0xF3, 0xB6, 0x5B);
++  const SkColor kDanger = SkColorSetRGB(0xEF, 0x79, 0x64);
++  const SkColor kBorder = SkColorSetARGB(0x4F, 0xDE, 0xB0, 0x66);
++  const SkColor kBorderSubtle = SkColorSetARGB(0x29, 0xDE, 0xB0, 0x66);
++  const SkColor kFocus = SkColorSetARGB(0x9E, 0xAB, 0xFF, 0x91);
++  const SkColor kHover = SkColorSetARGB(0x17, 0x84, 0xFF, 0x69);
++  const SkColor kSelected = SkColorSetARGB(0x29, 0x84, 0xFF, 0x69);
++
++  ui::ColorMixer& mixer = provider->AddMixer();
++  mixer[ui::kColorPrimaryBackground] = {kApp};
++  mixer[ui::kColorWindowBackground] = {kApp};
++  mixer[ui::kColorPrimaryForeground] = {kText};
++  mixer[ui::kColorSecondaryForeground] = {kTextSecondary};
++  mixer[ui::kColorDisabledForeground] = {kTextDisabled};
++  mixer[ui::kColorAccent] = {kAccent};
++  mixer[ui::kColorAccentWithGuaranteedContrastAtopPrimaryBackground] = {kAccent};
++  mixer[ui::kColorButtonBackgroundProminent] = {kAccent};
++  mixer[ui::kColorButtonForegroundProminent] = {kOnAccent};
++  mixer[ui::kColorButtonBackgroundProminentFocused] = {kAccentHover};
++  mixer[ui::kColorFocusableBorderFocused] = {kFocus};
++  mixer[ui::kColorItemHighlight] = {kFocus};
++  mixer[ui::kColorMidground] = {kBorderSubtle};
++  mixer[ui::kColorSubtleEmphasisBackground] = {kSurface2};
++  mixer[ui::kColorDialogBackground] = {kSurface2};
++  mixer[ui::kColorDialogForeground] = {kText};
++  mixer[ui::kColorMenuBackground] = {kSurface3};
++  mixer[ui::kColorMenuBorder] = {kBorder};
++  mixer[ui::kColorMenuItemBackgroundHighlighted] = {kSurface2};
++  mixer[ui::kColorMenuItemBackgroundSelected] = {kSelected};
++  mixer[ui::kColorMenuItemForeground] = {kText};
++  mixer[ui::kColorMenuItemForegroundSecondary] = {kTextSecondary};
++  mixer[ui::kColorMenuItemForegroundDisabled] = {kTextDisabled};
++  mixer[ui::kColorTextfieldBackground] = {kSurface1};
++  mixer[ui::kColorTextfieldForeground] = {kText};
++  mixer[ui::kColorTextfieldForegroundPlaceholder] = {kTextMuted};
++  mixer[ui::kColorTextfieldForegroundDisabled] = {kTextDisabled};
++  mixer[ui::kColorTextfieldOutline] = {kBorderSubtle};
++  mixer[ui::kColorTextfieldOutlineInvalid] = {kDanger};
++  mixer[ui::kColorAlertLowSeverity] = {kAccent};
++  mixer[ui::kColorAlertMediumSeverityIcon] = {kWarning};
++  mixer[ui::kColorAlertHighSeverity] = {kDanger};
++  mixer[ui::kColorSysPrimary] = {kAccent};
++  mixer[ui::kColorSysOnPrimary] = {kOnAccent};
++  mixer[ui::kColorSysError] = {kDanger};
++  mixer[ui::kColorSysOnSurface] = {kText};
++  mixer[ui::kColorSysOnSurfaceSubtle] = {kTextSecondary};
++  mixer[ui::kColorSysSurface] = {kSurface1};
++  mixer[ui::kColorSysSurface1] = {kSurface1};
++  mixer[ui::kColorSysSurface2] = {kSurface2};
++  mixer[ui::kColorSysSurface3] = {kSurface3};
++  mixer[ui::kColorSysSurface4] = {kSurface3};
++  mixer[ui::kColorSysSurface5] = {kSurface3};
++  mixer[ui::kColorSysBase] = {kApp};
++  mixer[ui::kColorSysBaseContainer] = {kSidebar};
++  mixer[ui::kColorSysBaseContainerElevated] = {kSurface1};
++  mixer[ui::kColorSysDivider] = {kBorderSubtle};
++  mixer[ui::kColorSysStateFocusRing] = {kFocus};
++  mixer[ui::kColorSysStateHoverOnSubtle] = {kHover};
++  mixer[ui::kColorSysStateDisabled] = {kTextDisabled};
++  mixer[ui::kColorSysTonalContainer] = {kSurface2};
++  mixer[ui::kColorSysOnTonalContainer] = {kText};
++
++  mixer[kColorToolbar] = {kApp};
++  mixer[kColorToolbarText] = {kText};
++  mixer[kColorToolbarTextDefault] = {kText};
++  mixer[kColorToolbarTextDisabledDefault] = {kTextDisabled};
++  mixer[kColorToolbarButtonIcon] = {kTextSecondary};
++  mixer[kColorToolbarButtonIconDefault] = {kTextSecondary};
++  mixer[kColorToolbarButtonIconDisabled] = {kTextDisabled};
++  mixer[kColorToolbarButtonBorder] = {kBorderSubtle};
++  mixer[kColorToolbarContentAreaSeparator] = {kBorderSubtle};
++  mixer[kColorToolbarSeparatorDefault] = {kBorderSubtle};
++  mixer[kColorToolbarBackgroundSubtleEmphasis] = {kSurface1};
++  mixer[kColorToolbarBackgroundSubtleEmphasisHovered] = {kSurface2};
++  mixer[kColorToolbarButtonBackgroundHighlightedDefault] = {kSelected};
++  mixer[kColorLocationBarBackground] = {kSurface1};
++  mixer[kColorLocationBarBackgroundHovered] = {kSurface2};
++  mixer[kColorLocationBarBorder] = {kBorder};
++  mixer[kColorOmniboxText] = {kText};
++  mixer[kColorOmniboxTextDimmed] = {kTextSecondary};
++  mixer[kColorOmniboxResultsBackground] = {kSurface2};
++  mixer[kColorOmniboxResultsBackgroundHovered] = {kSurface3};
++  mixer[kColorOmniboxResultsBackgroundSelected] = {kSelected};
++  mixer[kColorOmniboxResultsFocusIndicator] = {kFocus};
++  mixer[kColorTabBackgroundActiveFrameActive] = {kSurface1};
++  mixer[kColorTabBackgroundActiveFrameInactive] = {kSurface2};
++  mixer[kColorTabBackgroundInactiveFrameActive] = {kApp};
++  mixer[kColorTabBackgroundInactiveFrameInactive] = {kSidebar};
++  mixer[kColorTabBackgroundInactiveHoverFrameActive] = {kSurface3};
++  mixer[kColorTabBackgroundInactiveHoverFrameInactive] = {kSurface3};
++  mixer[kColorTabForegroundActiveFrameActive] = {kText};
++  mixer[kColorTabForegroundActiveFrameInactive] = {kTextSecondary};
++  mixer[kColorTabForegroundInactiveFrameActive] = {kTextSecondary};
++  mixer[kColorTabForegroundInactiveFrameInactive] = {kTextMuted};
++  mixer[kColorTabFocusRingActive] = {kFocus};
++  mixer[kColorTabFocusRingInactive] = {kFocus};
++  mixer[kColorTabCloseButtonFocusRingActive] = {kFocus};
++  mixer[kColorTabCloseButtonFocusRingInactive] = {kFocus};
++  mixer[kColorBookmarkBarBackground] = {kApp};
++  mixer[kColorBookmarkBarForeground] = {kTextSecondary};
++  mixer[kColorBookmarkBarSeparator] = {kBorderSubtle};
++  mixer[kColorSidePanelBackground] = {kSidebar};
++  mixer[kColorSidePanelContentBackground] = {kSurface1};
++  mixer[kColorSidePanelContentAreaSeparator] = {kBorderSubtle};
++  mixer[kColorSettingsWebuiPageBackground] = {kApp};
++  mixer[kColorWebuiPageBackground] = {kApp};
++  mixer[kColorWebuiCardBackground] = {kSurface1};
++  mixer[kColorWebuiDialogBackground] = {kSurface2};
++  mixer[kColorCaptionForegroundActive] = {kText};
++  mixer[kColorCaptionForegroundInactive] = {kTextMuted};
++  mixer[kColorCaptionButtonForegroundActive] = {kTextSecondary};
++  mixer[kColorCaptionButtonForegroundInactive] = {kTextMuted};
++  mixer[kColorTabSearchCaptionButtonFocusRing] = {kFocus};
++  mixer[kColorAccentBorderActive] = {SkColorSetARGB(0xB3, 0x84, 0xFF, 0x69)};
++  mixer[kColorAccentBorderInactive] = {kBorderSubtle};
++}
++#endif  // BUILDFLAG(IS_WIN)
++
+ }  // namespace
+@@ -73,6 +175,10 @@ void AddChromeColorMixers(ui::ColorProvider* provider,
+   // Must be the last one in order to override other mixer colors.
+   AddNativeChromeColorMixer(provider, key);
+ 
++#if BUILDFLAG(IS_WIN)
++  AddVtbRetroColorMixer(provider, key);
++#endif  // BUILDFLAG(IS_WIN)
++
+   if (key.custom_theme) {
+     key.custom_theme->AddColorMixers(provider, key);
+   }
+diff --git a/chrome/app/theme/BUILD.gn b/chrome/app/theme/BUILD.gn
+--- a/chrome/app/theme/BUILD.gn
++++ b/chrome/app/theme/BUILD.gn
+@@ -17,6 +17,7 @@ grit("theme_resources") {
+     "default_100_percent/common/favicon_plugins.png",
+     "default_100_percent/common/incognito_white_circle.png",
+     "default_100_percent/common/prerender_succeed_icon.png",
++    "default_100_percent/chromium/vtb_about_logo.png",
+     "default_100_percent/common/restore_button_mask.png",
+     "default_100_percent/common/translate_bubble_icon.png",
+     "default_100_percent/notused.png",
+diff --git a/chrome/app/theme/theme_resources.grd b/chrome/app/theme/theme_resources.grd
+--- a/chrome/app/theme/theme_resources.grd
++++ b/chrome/app/theme/theme_resources.grd
+@@ -169,6 +169,9 @@
+         </else>
+       </if> <!-- _google_chrome -->
++      <if expr="is_win">
++        <structure type="chrome_scaled_image" name="IDR_VTB_ABOUT_LOGO" file="chromium/vtb_about_logo.png" />
++      </if>
+       <if expr="_google_chrome">
+         <structure type="chrome_scaled_image" name="IDR_PRODUCT_LOGO_32_CANARY" file="${branding_path_component}/product_logo_32_canary.png" />
+diff --git a/chrome/browser/resources/settings/about_page/about_page.html.ts b/chrome/browser/resources/settings/about_page/about_page.html.ts
+--- a/chrome/browser/resources/settings/about_page/about_page.html.ts
++++ b/chrome/browser/resources/settings/about_page/about_page.html.ts
+@@ -12,10 +12,18 @@ export function getHtml(this: SettingsAboutPageElement) {
+ <settings-section page-title="$i18n{aboutPageTitle}">
+   <div class="cr-row two-line first">
++<if expr="is_win">
++    <img id="productLogo" @click="${this.onProductLogoClick_}"
++        src="chrome://theme/chromium/vtb_about_logo.png"
++        alt="$i18n{aboutProductLogoAlt}" role="presentation">
++</if>
++<if expr="not is_win">
+     <img id="productLogo" @click="${this.onProductLogoClick_}"
+         srcset="chrome://theme/current-channel-logo@1x 1x,
+                 chrome://theme/current-channel-logo@2x 2x"
+         alt="$i18n{aboutProductLogoAlt}" role="presentation">
++</if>
+     <div class="product-title">$i18n{aboutProductTitle}</div>
+   </div>

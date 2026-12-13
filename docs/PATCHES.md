@@ -187,6 +187,7 @@ overlay-derived, or still need separate provenance review.
 - [`status-bubble-instant-expand.patch`](../other/status-bubble-instant-expand.patch)
 - [`enable-sharing-hub-page-action.patch`](../other/enable-sharing-hub-page-action.patch) - Makes the Sharing Hub address-bar action visible by default in eligible normal windows using Chromium's current Page Action framework, while preserving policy, profile, window-mode, platform-icon, metrics, and bubble-anchor behavior.
 - [`thorium-2024-ui-core.patch`](../other/thorium-2024-ui-core.patch) - Defines the optional Thorium 2024 feature and its native UI dimensions, colors, shapes, and flag-gated Settings WebUI styling. Sharing Hub enablement, menu interactions, and standalone command-line styles remain in dedicated patches.
+- [`vtb-retro-browser-ui.patch`](../other/vtb-retro-browser-ui.patch) — Applies the approved Windows `oldscool` dark semantic palette and uses the supplied VTB artwork only on the About page; preserves product logo resources and name.
 - [`thorium-2024-menu-interactions.patch`](../other/thorium-2024-menu-interactions.patch) - Preserves the Th24-gated macOS menu navigation/accelerator behavior and Windows mnemonic visibility outside the core styling patch.
 - [`custom-tab-width.patch`](../other/custom-tab-width.patch)
 - [`expand-chrome-color-choices.patch`](../other/expand-chrome-color-choices.patch)
