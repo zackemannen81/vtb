@@ -28,6 +28,7 @@ vtb/
 │   ├── CURRENT_TASK.md        one active task charter per working branch
 │   ├── CURRENT_STATUS.md      verified current state and known discrepancies
 │   ├── SYSTEMDOC.md            repository and build-system description
+│   ├── VTB_UI_REDESIGN_PLAN.md staged UI roadmap and live checklist
 │   ├── TASK_WORKFLOW.md        task states, scope, routing and completion
 │   ├── CONTRIBUTING.md         contribution and verification workflow
 │   ├── template_CURRENT_TASK.md task charter template (no task-ID claim)

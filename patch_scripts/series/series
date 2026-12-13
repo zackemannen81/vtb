@@ -104,6 +104,7 @@ other/new-tab-to-left-context-menu.patch
 other/status-bubble-instant-expand.patch
 other/enable-sharing-hub-page-action.patch
 other/thorium-2024-ui-core.patch
+other/vtb-retro-browser-ui.patch
 other/thorium-2024-menu-interactions.patch
 other/custom-tab-width.patch
 other/expand-chrome-color-choices.patch
