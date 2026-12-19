@@ -7,12 +7,16 @@ or the role of a listed path changes.
 ```text
 vtb/
 ├── AGENTS.md                 repository entry point and governance
-├── README.md                 project entry point; content discrepancy is noted in CURRENT_STATUS.md
-├── LICENSE.md                tracked Thorium license at HEAD (BSD 3-Clause)
-├── LICENSE                   untracked imported Apache-2.0 file; conflicting, not authoritative
+├── README.md                 project entry point for the Thorium-based Chromium source fork
+├── LICENSE                   tracked Apache-2.0 license text; conflicts with LICENSE.md
+├── LICENSE.md                tracked BSD 3-Clause license text; conflict unresolved
 ├── src/                      Chromium source checkout/tree
 ├── thorium_shell/             Thorium browser source and resources
 ├── patch_scripts/             Thorium patch application/support scripts
+├── other/                     patch files, build profiles and related assets
+├── infra/                     CI and debug build support
+├── logos/                     Thorium and fork artwork
+├── pak_src/                   source resources for generated pak files
 ├── arm/                       ARM and Android build guidance/tools
 ├── build.py                   build entry point
 ├── get_repo.py                checkout/bootstrap helper
@@ -40,13 +44,15 @@ vtb/
 │   ├── paused/                 indexed paused tasks
 │   ├── finished/               descriptive-name task archive
 │   ├── concepts_sandbox/       undecided/non-authoritative material
-│   ├── _Legacy/                legacy documentation
-│   ├── imgs/, info/            documentation assets and supporting material
+│   ├── imgs/, info/, references/ documentation assets and source/reference material
 │   └── remaining technical guides, references and notes
 ├── args.gn                     example/default GN arguments
 ├── gclient                     Chromium checkout configuration template
 └── TODO.md                     repository work notes
 ```
+
+Both root license files are tracked. Their contents conflict; this map records
+the repository state and does not decide which terms govern.
 
 ## Reading paths
 

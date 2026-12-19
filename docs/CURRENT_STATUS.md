@@ -1,32 +1,47 @@
 # Current Status
 
-This describes the repository state observed during the governance adaptation. It is not a plan, and it does not claim that the browser has been built or tested in this work session.
+This is a verified summary of the repository tree and the latest archived work.
+It distinguishes repository evidence from checks reported by a completed task;
+it does not claim that the browser has been built or run in this review.
 
-## What this repository is
+## Project identity
 
-The tracked repository at `HEAD` is Thorium, a cross-platform Chromium fork. This checkout is intended to serve the `vtb` fork. The canonical technical entry point is the Thorium documentation and source tree, not the copied docs-first protocol materials.
+The source tree and Thorium documentation identify this project as Thorium, a
+cross-platform Chromium fork. This checkout is maintained as the `vtb` fork.
+The repository name and local UI work do not approve a different product name
+or release identity. The root [README](../README.md) is the project entry point.
 
-## What exists
+## Current state
 
-| Area | Verified repository evidence |
+| Area | Current evidence |
 | --- | --- |
-| Browser source and project overlays | `src/`, `thorium_shell/`, `patch_scripts/` and the top-level Thorium build/configuration files are present. |
-| Build and sync workflow | `docs/BUILDING.md` documents Chromium checkout, Thorium setup and build steps; platform-specific guides are present under `docs/`. |
-| Platform and release guidance | `docs/BUILDING_WIN.md`, `docs/BUILDING_MAC.md`, `docs/BUILDING_WIN_CROSS.md`, `arm/README.md` and `docs/ABOUT_RELEASES.md` are present. |
-| Repository governance | `AGENTS.md` and the active `docs/` governance documents define the local documentation workflow; some copied documents are being adapted in the current task. |
-| Source project identity | The tracked `README.md` at `HEAD` identifies Thorium as a Chromium fork. |
+| Browser source and overlays | Chromium source is under `src/`; Thorium source/resources are under `thorium_shell/`; project overlays and patch tooling are present. |
+| Chromium revision | `version.py` selects `159.0.8154.74`. This is the repository's configured revision, not evidence that a local Chromium checkout is synchronized. |
+| Windows UI foundation | `other/vtb-retro-browser-ui.patch` is listed in `patch_scripts/series/series`. The completed [Windows Phase 1 charter](finished/2026-12-18_windows-phase-1-browser-ui-foundation.md) records the approved dark semantic colors and VTB About-page artwork, plus a non-writing applicability check against the pinned M159 checkout. The patch does not change the product name or package identity. |
+| Build and release guidance | Linux, Windows, macOS, Windows cross-build, ARM/Android and release guides are present under `docs/` and `arm/`. They document checkout/setup/build procedures; they do not establish that a build was completed here. |
+| Local project workflow | `AGENTS.md` and the governance documents under `docs/` define the documentation-first task workflow used in this repository. |
+| Root license files | Both `LICENSE` and `LICENSE.md` are tracked. `LICENSE` contains Apache-2.0 terms and `LICENSE.md` states BSD 3-Clause; the repository-level conflict is unresolved. |
 
-## Known discrepancies and gaps
+## Open verification and documentation issues
 
-- The current `README.md` content describes an unrelated docs-first continuity protocol, unlike the browser-oriented repository documentation. Git status showed that it differed from base `HEAD` during this review. This governance task leaves it untouched; reconcile it separately and update this status when resolved.
-- The root contains an Apache-2.0 `LICENSE` alongside `LICENSE.md`, whose text at base `HEAD` is BSD 3-Clause. Git status showed `LICENSE` untracked during this review. This task makes no licensing decision; resolve the conflicting license files separately.
-- `docs/JOURNAL.md` and `docs/adr/0001-apache-2.0-open-source-distribution.md` contain imported docs-first protocol history/decision material. ADR 0001's accepted Apache-2.0 statement applies to that protocol project, not this browser repository; see `docs/adr/README.md`. The browser repository's tracked `LICENSE.md` at `HEAD` states BSD 3-Clause.
-- No browser build or runtime test was run as part of this documentation task. Build success and release state are not asserted here.
-- The external source directory `C:\code\docs-first` was unavailable in this environment, so the copied governance documents could not be compared against that source.
+- The archived Windows UI task records that `git apply --check` passed against
+  Chromium `159.0.8154.74`. No browser build, automated tests or live browser
+  check were run for that task, so compiled and runtime appearance remain
+  unverified.
+- The Windows UI patch and the project overview documentation changes are in
+  the working tree and have not been committed or pushed.
+- `docs/JOURNAL.md` and ADR 0001 contain imported docs-first project history.
+  ADR 0001's Apache-2.0 decision applies to that source project and does not
+  resolve this repository's two tracked license files; see
+  [`docs/adr/README.md`](adr/README.md).
+- The conflicting root license files need a separate repository decision.
+  This status report records their contents without choosing one.
 
 ## Boundaries
 
-- Verify browser behavior and build instructions against relevant source, scripts and technical docs.
-- Distinguish this fork's observed state from upstream Thorium behavior and from planned work.
-- Do not infer an approved product rename or new feature from a copied document.
-- This file is the current-state summary; task scope and verification belong in `docs/CURRENT_TASK.md`.
+- Use the source, build scripts and relevant technical guides for browser and
+  build claims; distinguish configured procedures from completed checks.
+- Keep the browser repository's identity distinct from imported governance
+  history and from undecided future product direction.
+- Record task scope and verification in `docs/CURRENT_TASK.md`; keep this file
+  to verified current state and known gaps.

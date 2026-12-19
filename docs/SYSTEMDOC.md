@@ -32,6 +32,7 @@ prepare Chromium checkout and depot_tools
 
 | Concern | Owner |
 | --- | --- |
+| Repository overview and documentation/build links | `README.md` and `docs/README.md` |
 | Repository operating rules and reading order | `AGENTS.md` |
 | Active task scope and verification | `docs/CURRENT_TASK.md` |
 | Task states, scope discipline, routing and completion | `docs/TASK_WORKFLOW.md` |
@@ -42,7 +43,7 @@ prepare Chromium checkout and depot_tools
 | Durable repository decisions | Applicable, explicitly adopted records in `docs/adr/` |
 | Future proposals and paused/completed work | Indexed collection guides under `docs/backlog/`, `docs/paused/` and `docs/finished/` |
 
-A copied or imported document is not automatically technical authority or an adopted decision. In particular, imported docs-first protocol records describe their source project unless explicitly adopted for this browser repository. The record `docs/adr/0001-apache-2.0-open-source-distribution.md` concerns that protocol project's Apache-2.0 distribution; its source-project `Accepted` status does not override the browser repository's tracked `LICENSE.md`.
+A copied or imported document is not automatically technical authority or an adopted decision. In particular, imported docs-first protocol records describe their source project unless explicitly adopted for this browser repository. The record `docs/adr/0001-apache-2.0-open-source-distribution.md` concerns that protocol project's Apache-2.0 distribution; its source-project `Accepted` status does not resolve this repository's license files. Both root `LICENSE` and `LICENSE.md` are tracked, and their Apache-2.0 and BSD 3-Clause texts conflict. The repository-level license status remains unresolved.
 
 ## Local governance model
 
@@ -61,4 +62,4 @@ This governance process supports continuity; it is not the product or architectu
 
 The build guides describe intended procedures, not proof that a particular checkout has completed them. Record the Chromium revision, platform/profile and checks actually run when reporting a build. This document makes no claim that this worktree has built or run the browser.
 
-The current `README.md` content describes an unrelated docs-first protocol rather than the browser repository. Git status showed it differed from base `HEAD` during this review; this task leaves it untouched. An Apache-2.0 `LICENSE` is also present alongside tracked `LICENSE.md` (BSD 3-Clause at base `HEAD`). These content discrepancies are recorded in `docs/CURRENT_STATUS.md`; neither imported document is treated as authority for browser identity or licensing here.
+The root `README.md` identifies the repository as a Thorium-based Chromium browser source fork and links to the build and status documentation. Both tracked root license files contain conflicting license texts; this document makes no licensing determination. `docs/CURRENT_STATUS.md` records the present state and verification limits. No browser build or runtime check is claimed for this documentation update.
